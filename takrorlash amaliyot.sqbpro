@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="D:/sql/takrorlash amaliyot.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1363"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="students" custom_title="0" dock_id="1" table="4,8:mainstudents"/><dock_state state="000000ff00000000fd00000001000000020000043c000002aefc0100000001fb000000160064006f0063006b00420072006f007700730065003101000000000000043c0000013a00ffffff000002850000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="students" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="90"/><column index="2" value="84"/><column index="3" value="36"/><column index="4" value="36"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">DROP TABLE if EXISTS students;
+CREATE TABLE students
+(student_id INTEGER PRIMARY KEY,
+full_name TEXT,
+age INTEGER,
+city TEXT);
+INSERT INTO students (student_id , full_name , age , city)
+VALUES
+(1, 'Ali Valiyev', 20, 'Toshkent'),
+(2, 'Vali Aliyev', 21, 'Samarqand'),
+(3, 'Sardor Karimov', 19, 'Buxoro'),
+(4, 'Dilnoza Rashidova', 20, 'Toshkent'),
+(5, 'Jasur Toshmatov', 22, 'Farg''ona'),
+(6, 'Nodira Yusupova', 21, 'Namangan'),
+(7, 'Bekzod Rahimov', 20, 'Andijon'),
+(8, 'Madina Aziz', 19, 'Toshkent'),
+(9, 'Otabek Nazarov', 23, 'Xorazm'),
+(10, 'Shahnoza Ergasheva', 20, 'Qarshi');
+-- SELECT * FROM students;
+-- SELECT full_name FROM students;
+-- SELECT city FROM students;
+-- SELECT full_name FROM students WHERE age &gt; 20;
+-- SELECT full_name FROM students WHERE city = 'Toshkent';
+-- SELECT full_name FROM students WHERE age = 18;
+-- SELECT full_name FROM students ORDER by age ASC;
+-- SELECT *  FROM students LIMIT 5;
+-- SELECT max(age) FROM students LIMIT 3;
+-- SELECT DISTINCT city FROM students;
+-- UPDATE students SET age = 22  WHERE full_name = 'Ali';
+UPDATE students set city = 'Buxoro' WHERE city = 'Samarqand';
+DELETE FROM students WHERE age &lt; 18;
+SELECT count(full_name) FROM students;
+SELECT count(full_name) FROM students WHERE city = 'Toshkent';
+SELECT max(age) from students;
+SELECT min(age) FROM students;
+SELECT count(full_name) FROM students GROUP by city;
+SELECT city, count(full_name) FROM students GROUP BY city HAVING count(*) &gt; 2;
+DROP table if EXISTS passports;
+DROP TABLE if EXISTS citizens;
+CREATE TABLE citizens
+(citizen_id INTEGER PRIMARY KEY,
+full_name TEXT);
+CREATE TABLE passports
+(passport_id INTEGER PRIMARY KEY,
+passport_number INTEGER,
+citizen_id INTEGER UNIQUE,
+FOREIGN KEY(citizen_id) REFERENCES citizens(citizen_id));
+INSERT INTO Citizens (full_name) VALUES
+('Ali Valiyev'),
+('Vali Aliyev'),
+('Sardor Karimov');
+INSERT INTO Passports (passport_number, citizen_id) VALUES
+('AB1234567', 1),
+('AB7654321', 2),
+('AB1122334', 3);
+DROP TABLE if EXISTS orders;
+DROP TABLE if EXISTS customers;
+CREATE TABLE customers
+(customer_id INTEGER PRIMARY KEY,
+customer_name text);
+CREATE table orders
+(order_id INTEGER PRIMARY KEY,
+product text,
+customer_id INTEGER ,
+FOREIGN KEY(customer_id) REFERENCES customers(customer_id));
+INSERT INTO customers (customer_id, customer_name) VALUES
+(1, 'Ali'),
+(2, 'Vali'),
+(3, 'Sardor');
+INSERT INTO orders (order_id, product, customer_id) VALUES
+(101, 'Laptop', 1),
+(102, 'Telefon', 1),
+(103, 'Sichqoncha', 1),
+(104, 'Klaviatura', 2),
+(105, 'Monitor', 3),
+(106, 'Printer', 3);
+DROP TABLE if EXISTS student_courses;
+drop table if EXISTS students;
+drop table if EXISTS courses;
+CREATE TABLE students
+(student_id INTEGER PRIMARY KEY,
+full_name TEXT);
+CREATE TABLE courses
+(course_id INTEGER PRIMARY KEY,
+course_name TEXT);
+CREATE TABLE student_courses
+(student_id INTEGER,
+course_id INTEGER,
+PRIMARY KEY(student_id,course_id), FOREIGN KEY(student_id) REFERENCES students(student_id),
+FOREIGN KEY(course_id) REFERENCES courses(course_id));
+
+</sql><current_tab id="0"/></tab_sql></sqlb_project>
